@@ -1,0 +1,16 @@
+{
+  "title": "Seguridad - Disponibilidad y Latencia",
+  "schemaVersion": 38,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Disponibilidad (2xx)",
+      "targets": [{"expr": "sum(rate(probe_http_status_code{status_code="200"}[5m]))"}]
+    },
+    {
+      "type": "timeSeries",
+      "title": "Latencia p95",
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(probe_http_duration_seconds_bucket[5m])) by (le))"}]
+    }
+  ]
+}
